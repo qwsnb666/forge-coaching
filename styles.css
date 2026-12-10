@@ -177,6 +177,7 @@ p { margin: 0; }
 .section--alt .form, .section--alt .confirm { background: var(--char-3); }
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
 .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.field-row--trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .field label { font-size: .86rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 .field input, .field select {
   width: 100%; min-height: 48px; padding: 12px 14px;
@@ -239,6 +240,14 @@ p { margin: 0; }
   .wrap { padding: 0 16px; }
   .form, .confirm { padding: 18px; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ── TASK-057: 吸顶栏锚点偏移（桌面 65px / ≤720px 双行 111px） ── */
+:root { --header-h: 65px; }
+section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+@media (max-width: 720px) {
+  :root { --header-h: 111px; }
+  .field-row--trio { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -12,6 +12,7 @@
   var againBtn = document.getElementById('again');
   var dateInput = document.getElementById('date');
 
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   // 电话格式：允许 + / 空格 / 连字符 / 括号，数字 7–15 位
   var PHONE_RE = /^[+]?[0-9 ()\-]{7,20}$/;
   function digitsOf(v) { return (v || '').replace(/\D/g, ''); }
@@ -60,6 +61,11 @@
     var name = document.getElementById('name').value.trim();
     if (!name) { setError('name', 'Please add your name.'); ok = false; } else setError('name', '');
 
+    var email = document.getElementById('email').value.trim();
+    if (!email) { setError('email', 'Please add an email address.'); ok = false; }
+    else if (!EMAIL_RE.test(email)) { setError('email', 'That email does not look right.'); ok = false; }
+    else setError('email', '');
+
     var phone = document.getElementById('phone').value.trim();
     var digits = digitsOf(phone);
     if (!phone) { setError('phone', 'Please add a phone number.'); ok = false; }
@@ -94,6 +100,7 @@
     row(confirmList, 'When', dateInput.value + ' at ' + document.getElementById('time').value);
     row(confirmList, 'Goal', document.getElementById('goal').value);
     row(confirmList, 'Phone', document.getElementById('phone').value.trim());
+    row(confirmList, 'Email', document.getElementById('email').value.trim());
 
     form.hidden = true;
     confirmBox.hidden = false;
@@ -102,7 +109,7 @@
   if (againBtn) {
     againBtn.addEventListener('click', function () {
       form.reset();
-      ['program', 'date', 'time', 'goal', 'name', 'phone'].forEach(function (id) { setError(id, ''); });
+      ['program', 'date', 'time', 'goal', 'name', 'phone', 'email'].forEach(function (id) { setError(id, ''); });
       confirmBox.hidden = true;
       form.hidden = false;
       document.getElementById('program').focus();
